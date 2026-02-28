@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>📰 סיכום חדשות - News Briefing</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Assistant:wght@300;400;600;700&display=swap"
+            rel="stylesheet">
+        <style>
+            :root {
+                --coffee-dark: #2C1810;
+                --coffee-medium: #5C4033;
+                --coffee-light: #8B6F47;
+                --cream: #F5E6D3;
+                --cream-dark: #E8D4BC;
+                --gold: #D4AF37;
+                --gold-light: #F4E4A6;
+                --shadow: rgba(44, 24, 16, 0.15);
+                --shadow-heavy: rgba(44, 24, 16, 0.3);
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+                background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+                color: #e0e0e0;
+                line-height: 1.7;
+                min-height: 100vh;
+                padding: 2rem 1rem;
+                direction: rtl;
+            }
+
+            .container {
+                width: 80%;
+                margin: 0 auto;
+                background: #1a1a1a;
+                border-radius: 24px;
+                box-shadow: 0 20px 60px var(--shadow-heavy);
+                overflow: hidden;
+                animation: slideUp 0.6s ease-out;
+            }
+
+            @keyframes slideUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            header {
+                background: linear-gradient(135deg, var(--coffee-dark) 0%, var(--coffee-medium) 100%);
+                padding: 3rem 2.5rem 2.5rem;
+                position: relative;
+                overflow: hidden;
+            }
+
+            header::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background:
+                    radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                    radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+                pointer-events: none;
+            }
+
+            .header-content {
+                position: relative;
+                z-index: 1;
+            }
+
+            h1 {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+                font-size: 3.5rem;
+                font-weight: 700;
+                color: var(--cream);
+                margin-bottom: 0.5rem;
+                letter-spacing: -0.02em;
+                text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            }
+
+            .emoji {
+                display: inline-block;
+                animation: rotate 3s ease-in-out infinite;
+                font-size: 3.5rem;
+                margin-left: 0.5rem;
+            }
+
+            @keyframes rotate {
+
+                0%,
+                100% {
+                    transform: rotate(0deg);
+                }
+
+                50% {
+                    transform: rotate(-10deg);
+                }
+            }
+
+            .date {
+                font-size: 1.1rem;
+                color: var(--gold-light);
+                font-weight: 300;
+                letter-spacing: 0.05em;
+            }
+
+            .timestamp {
+                margin-top: 1rem;
+                font-size: 0.9rem;
+                color: var(--cream-dark);
+                opacity: 0.8;
+            }
+
+            main {
+                padding: 2.5rem;
+            }
+
+            section {
+                margin-bottom: 3.5rem;
+                animation: fadeIn 0.8s ease-out;
+                animation-fill-mode: both;
+            }
+
+            section:nth-child(1) {
+                animation-delay: 0.1s;
+            }
+
+            section:nth-child(2) {
+                animation-delay: 0.2s;
+            }
+
+            section:nth-child(3) {
+                animation-delay: 0.3s;
+            }
+
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            h2 {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+                font-size: 2rem;
+                color: #ffffff;
+                margin-bottom: 1.5rem;
+                padding-bottom: 0.75rem;
+                border-bottom: 3px solid var(--gold);
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+            }
+
+            h2 .emoji {
+                font-size: 2rem;
+                animation: none;
+            }
+
+            .news-item {
+                background: linear-gradient(135deg, #252525 0%, #2a2a2a 100%);
+                border-radius: 16px;
+                padding: 1.75rem;
+                margin-bottom: 1.5rem;
+                border-right: 5px solid var(--gold);
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                position: relative;
+            }
+
+            .news-item:hover {
+                transform: translateX(-5px);
+                box-shadow: 0 8px 24px var(--shadow-heavy);
+                border-right-color: var(--coffee-medium);
+            }
+
+            .news-item::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                right: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(135deg, transparent 0%, rgba(212, 175, 55, 0.03) 100%);
+                border-radius: 16px;
+                pointer-events: none;
+            }
+
+            .news-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: start;
+                margin-bottom: 1rem;
+                gap: 1rem;
+            }
+
+            h3 {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+                font-size: 2.5rem;
+                color: #ffffff;
+                font-weight: 700;
+                line-height: 1.4;
+                flex: 1;
+            }
+
+            .rating {
+                background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+                color: var(--coffee-dark);
+                padding: 0.4rem 1rem;
+                border-radius: 20px;
+                font-weight: 700;
+                font-size: 0.9rem;
+                white-space: nowrap;
+                box-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);
+            }
+
+            .source {
+                display: inline-block;
+                color: var(--gold-light);
+                font-size: 0.9rem;
+                font-weight: 600;
+                margin-bottom: 0.75rem;
+                text-decoration: none;
+                transition: color 0.2s;
+            }
+
+            .source:hover {
+                color: var(--gold);
+            }
+
+            .summary {
+                color: #b0b0b0;
+                line-height: 1.5;
+                font-size: 1rem;
+            }
+
+            p {
+                line-height: 1.5;
+                font-size: 1rem;
+            }
+
+            .micha-section {
+                background: linear-gradient(135deg, var(--coffee-dark) 0%, var(--coffee-medium) 100%);
+                border-radius: 20px;
+                padding: 2rem;
+                color: var(--cream);
+                position: relative;
+                overflow: hidden;
+            }
+
+            .micha-section::before {
+                content: '📊';
+                position: absolute;
+                font-size: 15rem;
+                opacity: 0.05;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                pointer-events: none;
+            }
+
+            .micha-section h2 {
+                color: var(--cream);
+                border-bottom-color: var(--gold);
+            }
+
+            .micha-video {
+                font-size: 1.8rem;
+                margin-bottom: 1.5rem;
+                color: var(--gold-light);
+                font-weight: 600;
+            }
+
+            .key-points {
+                background: rgba(255, 255, 255, 0.1);
+                border-radius: 12px;
+                padding: 1.25rem;
+                margin-bottom: 1.25rem;
+                backdrop-filter: blur(10px);
+            }
+
+            .key-points h4 {
+                color: var(--gold);
+                font-size: 1.6rem;
+                margin-bottom: 0.75rem;
+                font-weight: 700;
+            }
+
+            .palantir-section h4 {
+                color: var(--gold);
+                font-size: 1.6rem;
+                margin-bottom: 0.75rem;
+                font-weight: 700;
+            }
+
+            .key-points ul {
+                list-style: none;
+                padding-right: 0;
+            }
+
+            .key-points li {
+                padding-right: 1.5rem;
+                margin-bottom: 0.5rem;
+                position: relative;
+                line-height: 1.7;
+                font-size: 1.2rem;
+            }
+
+            .key-points li::before {
+                content: '▪';
+                position: absolute;
+                right: 0;
+                color: var(--gold);
+                font-weight: bold;
+            }
+
+            .beneficial {
+                background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(212, 175, 55, 0.1) 100%);
+                border-right: 4px solid var(--gold);
+                border-radius: 12px;
+                padding: 1.25rem;
+                margin-top: 1.25rem;
+            }
+
+            .beneficial h4 {
+                color: var(--gold-light);
+                font-size: 1.6rem;
+                margin-bottom: 0.75rem;
+                font-weight: 700;
+            }
+
+            .beneficial p {
+                font-size: 1.2rem;
+            }
+
+            .note {
+                margin-top: 1.25rem;
+                padding: 1rem;
+                background: rgba(255, 255, 255, 0.05);
+                border-radius: 8px;
+                font-size: 1.1rem;
+                color: var(--cream-dark);
+            }
+
+            .note a {
+                color: var(--gold-light);
+                text-decoration: none;
+                border-bottom: 1px solid var(--gold-light);
+                transition: all 0.2s;
+            }
+
+            .note a:hover {
+                color: var(--gold);
+                border-bottom-color: var(--gold);
+            }
+
+            footer {
+                text-align: center;
+                padding: 2rem;
+                color: var(--coffee-light);
+                font-size: 0.9rem;
+                border-top: 1px solid var(--cream-dark);
+                margin-top: 2rem;
+            }
+
+            .sources {
+                margin-top: 1rem;
+                font-size: 0.85rem;
+                line-height: 1.8;
+            }
+
+            .sources a {
+                color: var(--coffee-medium);
+                text-decoration: none;
+                margin: 0 0.5rem;
+                transition: color 0.2s;
+            }
+
+            .sources a:hover {
+                color: var(--gold);
+            }
+
+            @media (max-width: 768px) {
+                body {
+                    padding: 1rem;
+                }
+
+                h1 {
+                    font-size: 2.5rem;
+                }
+
+                header {
+                    padding: 2rem 1.5rem;
+                }
+
+                main {
+                    padding: 1.5rem;
+                }
+
+                h2 {
+                    font-size: 1.6rem;
+                }
+
+                .news-item {
+                    padding: 1.25rem;
+                }
+
+                .news-header {
+                    flex-direction: column;
+                }
+
+                h3 {
+                    font-size: 1.25rem;
+                }
+            }
+
+            @media (prefers-reduced-motion: no-preference) {
+                .news-item {
+                    opacity: 0;
+                    animation: slideInRight 0.5s ease-out forwards;
+                }
+
+                .news-item:nth-child(1) {
+                    animation-delay: 0.1s;
+                }
+
+                .news-item:nth-child(2) {
+                    animation-delay: 0.2s;
+                }
+
+                .news-item:nth-child(3) {
+                    animation-delay: 0.3s;
+                }
+
+                .news-item:nth-child(4) {
+                    animation-delay: 0.4s;
+                }
+
+                .news-item:nth-child(5) {
+                    animation-delay: 0.5s;
+                }
+
+                @keyframes slideInRight {
+                    from {
+                        opacity: 0;
+                        transform: translateX(30px);
+                    }
+
+                    to {
+                        opacity: 1;
+                        transform: translateX(0);
+                    }
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="container">
+            <header>
+                <div class="header-content">
+                    <h1><span class="emoji">📰</span> סיכום חדשות</h1>
+                    <div class="date">28 בפברואר 2026</div>
+                    <div class="timestamp">סיכום הודר: 28 בפברואר 2026, 14:45</div>
+                </div>
+            </header>
+
+            <main>
+                <!-- Critical News Section -->
+                <section id="critical-news">
+                    <h2><span class="emoji">🚨</span> חדשות קריטיות</h2>
+
+                    <div class="news-item">
+                        <div class="news-header">
+                            <h3>ישראל וארה"ב פותחות במתקפה על איראן - פקידים בכירים נהרגו</h3>
+                            <span class="rating">דירוג: 10/10</span>
+                        </div>
+                        <a href="https://www.jpost.com/israel-news/article-888248" class="source" target="_blank">Jerusalem Post</a>
+                        <p class="summary">ישראל וארצות הברית פתחו במתקפה מקיפה על איראן, והרגו מספר מפקדים בכירים של המשמרות המהפכניים ופקידים פוליטיים של המשטר האיסלאמי, כך דיווח מקור איראני קרוב למוסד לרויטרס. נתניהו הצהיר שמטרת המבצע היא להסיר את משטר האייתוללה מהשלטון וליצור את התנאים לעם האיראני לקחת את גורלו לידיים.</p>
+                    </div>
+
+                    <div class="news-item">
+                        <div class="news-header">
+                            <h3>נתניהו מזהיר: אם איראן תתקוף - התגובה תהיה חסרת תקדים</h3>
+                            <span class="rating">דירוג: 10/10</span>
+                        </div>
+                        <a href="https://www.timesofisrael.com/netanyahu-if-iran-attacks-israel-it-will-face-a-response-they-cant-even-imagine/" class="source" target="_blank">Times of Israel</a>
+                        <p class="summary">ראש הממשלה בנימין נתניהו הזהיר שאם איראן תתקוף את ישראל, היא תעמוד בפני "תגובה שהם אפילו לא יכולים לדמיין". האזהרה הגיעה לאחר המתקפה המשותפת של ישראל וארה"ב על מתקנים איראניים, כאשר צפירות נשמעו ברחבי ישראל.</p>
+                    </div>
+
+                    <div class="news-item">
+                        <div class="news-header">
+                            <h3>שגרירות ארה"ב: צוות - צאו מישראל היום</h3>
+                            <span class="rating">דירוג: 9/10</span>
+                        </div>
+                        <a href="https://www.cnn.com/2026/02/27/middleeast/us-embassy-israel-non-essential-staff-intl" class="source" target="_blank">CNN</a>
+                        <p class="summary">שגריר ארה"ב בישראל, מייק האקבי, אמר לאנשי השגרירות: "אם אתם רוצים לעזוב את ישראל - עשו זאת היום". ארה"ב הורתה לצוות שאינו חירום ובני משפחות של שגרירים לעזוב את ישראל בשל סיכוני ביטחון גוברים.</p>
+                    </div>
+
+                    <div class="news-item">
+                        <div class="news-header">
+                            <h3">חברות תעופה בינלאומיות מבטלות טיסות למזרח התיכון</h3>
+                            <span class="rating">דירוג: 9/10</span>
+                        </div>
+                        <a href="https://edition.cnn.com/world/live-news/israel-iran-attack-02-28-26-hnk-intl" class="source" target="_blank">CNN</a>
+                        <p class="summary">חברות תעופה בינלאומיות הכריזו על ביטול וטיסות שבושו למזרח התיכון לאחר המתקפות של ארה"ב וישראל על איראן. מספר מדינות באזור, כולל איראן, סגרו או סגרו חלקית את המרחב האווירי שלהן.</p>
+                    </div>
+
+                    <div class="news-item">
+                        <div class="news-header">
+                            <h3>ישראל מאיימת על תשתיות אזרחיות בלבנון אם חיזבאללה יצטרף למלחמה</h3>
+                            <span class="rating">דירוג: 9/10</span>
+                        </div>
+                        <a href="https://www.timesofisrael.com/liveblog_entry/israel-warns-lebanon-it-will-hit-civilian-infrastructure-airport-if-hezbollah-gets-involved-in-any-us-iran-war-officials/" class="source" target="_blank">Times of Israel</a>
+                        <p class="summary">ישראל הזהירה את לבנון שהיא תפגע בתשתיות אזרחיות ובנמל התעופה אם חיזבאללה יתערב במלחמה בין ארה"ב לאיראן, כך דיווחו גורמים רשמיים. האיום מגיע כאשר המתיחות האזורית גוברת.</p>
+                    </div>
+                </section>
+
+                <!-- Economic News Section -->
+                <section id="economic-news">
+                    <h2><span class="emoji">💰</span> חדשות כלכליות מובילות</h2>
+
+                    <div class="news-item">
+                        <div class="news-header">
+                            <h3>הפד צופה פחות הורדות ריבית לאחר דוח תעסוקה חזק</h3>
+                        </div>
+                        <a href="https://www.bloomberg.com/" class="source" target="_blank">Bloomberg</a>
+                        <p class="summary">דוח תעסוקה חזק מהצפוי בארה"ב גרם לירידה באג"ח ממשלתיות כאשר סוחרים צמצמו את הציפיות להורדות ריבית של הפדרל ריזרב ב-2026. כמעט 300 מניות ב-S&P 500 עלו בתקווה שצמיחה כלכלית תדלק רווחים, אך המדד כולו נותר כמעט ללא שינוי כאשר רוב חברות הטכנולוגיה הגדולות ירדו. <strong>תובנה מעשית:</strong> שוק העבודה החזק עשוי לדחות הורדות ריבית - שקלו מחדש את אסטרטגיות ההשקעה בהתאם.</p>
+                    </div>
+
+                    <div class="news-item">
+                        <div class="news-header">
+                            <h3>בום AI: 3 טריליון דולר לבניית מרכזי נתונים</h3>
+                        </div>
+                        <a href="https://www.bloomberg.com/" class="source" target="_blank">Bloomberg</a>
+                        <p class="summary">שוק מרכזי הנתונים של AI נאמד ב-3 טריליון דולר, עם השקעות אדירות בתשתיות. קרנות אשראי פרטיות עזרו לדלק בום בעסקאות נדל"ן מסוכנות - עד שהשוק התהפך. <strong>תובנה מעשית:</strong> תשתיות AI נותרות הזדמנות צמיחה ארוכת טווח, אך היזהרו מבועת מימון יתר.</p>
+                    </div>
+
+                    <div class="news-item">
+                        <div class="news-header">
+                            <h3>קרנות אשראי פרטיות ועסקאות נדל"ן מסוכנות</h3>
+                        </div>
+                        <a href="https://www.bloomberg.com/" class="source" target="_blank">Bloomberg</a>
+                        <p class="summary">קרנות אשראי פרטיות עזרו לדלק בום בעסקאות נדל"ן מסוכנות עד שהשוק התהפך. רבים העתיקו את ההימורים של אוניברסיטאות Ivy League על הון פרטי והשקעות נוזליות אחרות, אך כעת מניות ואג"ח רגילות מציגות ביצועים טובים יותר. <strong>תובנה מעשית:</strong> נכסים נזילים (מניות, אג"ח) מנצחים נכסים לא נזילים - שקלו גיוון חזרה לנכסים מסורתיים.</p>
+                    </div>
+
+                    <div class="news-item">
+                        <div class="news-header">
+                            <h3>שווקים מעורבים - S&P 500 כמעט ללא שינוי למרות עליות רחבות</h3>
+                        </div>
+                        <a href="https://www.bloomberg.com/" class="source" target="_blank">Bloomberg</a>
+                        <p class="summary">כמעט 300 מניות ב-S&P 500 עלו על רקע תקוות שצמיחה כלכלית תדלק רווחים, אך המדד נותר כמעט ללא שינוי כאשר רוב חברות המגה-קאפ ירדו. המצב משקף שוק דו-מהירותי - מניות קטנות ובינוניות מצליחות בעוד ענקיות הטכנולוגיה נאבקות. <strong>תובנה מעשית:</strong> שקלו חשיפה למניות בינוניות וקטנות מחוץ לטכנולוגיה.</p>
+                    </div>
+
+                    <div class="news-item">
+                        <div class="news-header">
+                            <h3>שווקים נרגעים על רקע סיכונים גיאופוליטיים</h3>
+                        </div>
+                        <a href="https://www.bloomberg.com/" class="source" target="_blank">Bloomberg</a>
+                        <p class="summary">למרות הסיכונים הגיאופוליטיים הגוברים ממתקפת ישראל-ארה"ב על איראן, השווקים הפיננסיים הראו חוסן יחסי. משקיעים ממשיכים להתמקד בנתונים כלכליים ובמדיניות הפד. <strong>תובנה מעשית:</strong> שווקים מתמחרים סיכונים גיאופוליטיים כזמניים - אך היו מוכנים לתנודתיות אם המצב יחמיר.</p>
+                    </div>
+                </section>
+
+                <!-- Micha Stocks Section -->
+                <section id="micha-stocks" class="micha-section">
+                    <h2><span class="emoji">📊</span> Micha Stocks - העדכון האחרון</h2>
+
+                    <div class="micha-video">
+                        ערוץ הפודקאסט והיוטיוב של מיכה סטוקס (מיכה קטן) - #1 ערוץ פיננסי בעברית
+                    </div>
+
+                    <div class="key-points">
+                        <h4>על מיכה סטוקס:</h4>
+                        <ul>
+                            <li>יוטיובר חינוכי מוביל בתחום שוק ההון לדוברי עברית</li>
+                            <li>שינה את הגישה של ישראלים רבים לחיסכון לטווח ארוך</li>
+                            <li>פודקאסט עדכני עם הפרק האחרון שפורסם לפני יום</li>
+                            <li>כיסוי שווקים שבועי ואסטרטגיות השקעה לטווח ארוך</li>
+                            <li>פעיל ב-TikTok (29.6K עוקבים), Instagram, YouTube</li>
+                        </ul>
+                    </div>
+
+                    <div class="beneficial">
+                        <h4>💡 בעל פוטנציאל רווחי:</h4>
+                        <p>בהתחשב במצב הגיאופוליטי הנוכחי עם המתקפה על איראן, תוכן מיכה בדרך כלל מכסה השפעות שווקים של אירועים גיאופוליטיים, ניתוחי מגזר הביטחון, והזדמנויות למשקיעים ישראלים ואמריקאים בתקופות של אי-ודאות. המומחיות שלו של מיכה בשילוב השווקים האמריקאים והישראליים מספקת פרספקטיבה ייחודית למצב הנוכחי.</p>
+                    </div>
+
+                    <div class="note">
+                        <strong>הערה:</strong> לא ניתן לגשת לפרטי הפרק האחרון הספציפי. בקרו בערוצים למידע עדכני:<br><br>
+                        <a href="https://www.michastocks.app/" target="_blank">אתר רשמי</a> |
+                        <a href="https://www.instagram.com/micha.stocks/" target="_blank">Instagram</a> |
+                        <a href="https://www.tiktok.com/@micha.stocks" target="_blank">TikTok</a> |
+                        <a href="https://podcasts.apple.com/il/podcast/מיכה-סטוקס-מגיש-שוק-ההון-בורסה-וול-סטריט-השקעות-מסחר/id1707589009" target="_blank">Apple Podcasts</a>
+                    </div>
+                </section>
+            </main>
+
+            <footer>
+                <div>הסיכום נוצר אוטומטית באמצעות Claude Code</div>
+                <div class="sources">
+                    מקורות:
+                    <a href="https://www.timesofisrael.com/" target="_blank">Times of Israel</a> |
+                    <a href="https://www.jpost.com/" target="_blank">Jerusalem Post</a> |
+                    <a href="https://www.cnn.com/" target="_blank">CNN</a> |
+                    <a href="https://www.bbc.com/" target="_blank">BBC</a> |
+                    <a href="https://www.bloomberg.com/" target="_blank">Bloomberg</a> |
+                    <a href="https://www.michastocks.app/" target="_blank">Micha Stocks</a>
+                </div>
+            </footer>
+        </div>
+    </body>
+
+</html>
